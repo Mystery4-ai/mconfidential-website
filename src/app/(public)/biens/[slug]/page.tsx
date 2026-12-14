@@ -35,6 +35,17 @@ import { auth } from "@/auth";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mconfidential.ma";
 
+// A blind character slice cuts words in half ("...cette villa se dist"),
+// which looks unpolished wherever Google renders the raw meta description
+// instead of its own generated snippet. Back up to the last full word.
+function truncateAtWord(text: string, maxLength: number): string {
+  const clean = text.trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+}
+
 export async function generateMetadata({
   params,
   searchParams,
@@ -52,7 +63,7 @@ export async function generateMetadata({
   const property = await getPropertyBySlug(slug);
   if (!property) return {};
 
-  const description = property.description.slice(0, 155).trim();
+  const description = truncateAtWord(property.description, 155);
   const title = property.seoTitle || property.title;
   const keywords = property.seoKeywords
     ? property.seoKeywords.split(",").map((k) => k.trim()).filter(Boolean)

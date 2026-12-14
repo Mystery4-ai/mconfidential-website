@@ -65,6 +65,17 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      // force-dynamic only means "don't render this at build time" (where a
+      // cold Neon compute could fail the whole deployment) — it doesn't
+      // require re-rendering on every request afterward. Without this
+      // header every link-preview bot (WhatsApp, Facebook, etc.) was
+      // triggering a fresh Satori render + DB query, for an image that only
+      // actually changes when agency settings are edited in the backoffice.
+      headers: {
+        "Cache-Control": "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400",
+      },
+    }
   );
 }
