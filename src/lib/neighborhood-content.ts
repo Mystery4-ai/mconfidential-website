@@ -140,6 +140,13 @@ export const neighborhoodDescriptions: Record<string, NeighborhoodProfile> = {
     parks: "Accès direct à la plage et aux espaces verts de la résidence.",
     dining: "Restaurants et beach clubs du secteur de Dar Bouazza.",
   },
+  "Tamaris 1": {
+    story:
+      "Tamaris 1 est un secteur résidentiel calme du sud-ouest de Casablanca, apprécié pour ses villas avec jardin et son cadre de vie paisible à proximité des grands axes de la ville.",
+    schools: "Établissements scolaires à proximité, avec un accès facilité aux écoles du secteur de Dar Bouazza.",
+    parks: "Rues résidentielles arborées et jardins privés caractéristiques du secteur.",
+    dining: "Commerces de proximité et restaurants des quartiers voisins.",
+  },
 
   // Marrakech
   "Guéliz": {

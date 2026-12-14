@@ -30,6 +30,7 @@ export const neighborhoodDirectory: { city: string; neighborhoods: string[] }[] 
       "Longchamps",
       "Oasis",
       "Palmier",
+      "Tamaris 1",
     ],
   },
   {
