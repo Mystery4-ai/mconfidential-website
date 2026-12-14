@@ -19,6 +19,8 @@ export const propertyFormSchema = z.object({
   neighborhood: z.string().trim().optional().or(z.literal("")),
   address: z.string().trim().optional().or(z.literal("")),
   features: z.string().trim().optional().or(z.literal("")),
+  seoTitle: z.string().trim().max(70, "Le titre SEO doit faire au maximum 70 caractères.").optional().or(z.literal("")),
+  seoKeywords: z.string().trim().max(255, "255 caractères maximum.").optional().or(z.literal("")),
   consultantId: z.string().trim().optional().or(z.literal("")),
 });
 

@@ -53,13 +53,18 @@ export async function generateMetadata({
   if (!property) return {};
 
   const description = property.description.slice(0, 155).trim();
+  const title = property.seoTitle || property.title;
+  const keywords = property.seoKeywords
+    ? property.seoKeywords.split(",").map((k) => k.trim()).filter(Boolean)
+    : undefined;
 
   return {
-    title: property.title,
+    title,
     description,
+    keywords,
     alternates: { canonical: `/biens/${property.slug}` },
     openGraph: {
-      title: property.title,
+      title,
       description,
       images: property.images[0] ? [property.images[0].url] : undefined,
       type: "website",

@@ -25,6 +25,8 @@ export type PropertyInitialValues = {
   parkingSpaces: number | null;
   yearBuilt: number | null;
   features: string[] | null;
+  seoTitle: string | null;
+  seoKeywords: string | null;
   consultantId: string;
   featured?: boolean;
   isNewDevelopment?: boolean;
@@ -183,6 +185,35 @@ export function PropertyForm({
             rows={3}
             defaultValue={initialValues?.features?.join("\n") ?? ""}
           />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="font-serif text-lg">Référencement (SEO)</h2>
+        <p className="mt-1 text-xs text-charcoal-soft">
+          Facultatif : laissez vide pour utiliser le titre de l’annonce ci-dessus comme titre de
+          page — c’est déjà le cas pour la plupart des annonces (type de bien + quartier + ville).
+          Ne remplissez que pour cibler une expression de recherche précise sur un bien prioritaire.
+        </p>
+        <div className="mt-4 space-y-4">
+          <div>
+            <Label htmlFor="seoTitle">Titre SEO (balise &lt;title&gt;, 70 caractères max.)</Label>
+            <Input
+              id="seoTitle"
+              name="seoTitle"
+              maxLength={70}
+              defaultValue={initialValues?.seoTitle ?? ""}
+            />
+          </div>
+          <div>
+            <Label htmlFor="seoKeywords">Mots-clés (séparés par une virgule)</Label>
+            <Input
+              id="seoKeywords"
+              name="seoKeywords"
+              placeholder="villa piscine casablanca, villa à vendre ain diab"
+              defaultValue={initialValues?.seoKeywords ?? ""}
+            />
+          </div>
         </div>
       </section>
 

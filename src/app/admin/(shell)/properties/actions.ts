@@ -33,6 +33,8 @@ function extractFormValues(formData: FormData) {
     neighborhood: str("neighborhood"),
     address: str("address"),
     features: str("features"),
+    seoTitle: str("seoTitle"),
+    seoKeywords: str("seoKeywords"),
     consultantId: str("consultantId"),
   };
 }
@@ -74,6 +76,8 @@ export async function createProperty(
       parkingSpaces: numOrUndefined(formData.get("parkingSpaces")),
       yearBuilt: numOrUndefined(formData.get("yearBuilt")),
       features: parseFeatures(parsed.data.features),
+      seoTitle: parsed.data.seoTitle || null,
+      seoKeywords: parsed.data.seoKeywords || null,
       consultantId,
       status: "DRAFT",
       featured: user.role === "ADMIN" && formData.get("featured") === "on",
@@ -210,6 +214,8 @@ export async function updateProperty(
       parkingSpaces: numOrUndefined(formData.get("parkingSpaces")),
       yearBuilt: numOrUndefined(formData.get("yearBuilt")),
       features: parseFeatures(parsed.data.features),
+      seoTitle: parsed.data.seoTitle || null,
+      seoKeywords: parsed.data.seoKeywords || null,
       consultantId,
       isNewDevelopment: formData.get("isNewDevelopment") === "on",
       ...(user.role === "ADMIN" ? { featured: formData.get("featured") === "on" } : {}),

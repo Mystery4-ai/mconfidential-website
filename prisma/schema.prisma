@@ -114,6 +114,14 @@ model Property {
   title       String
   description String
 
+  // Optional overrides for the public listing page's <title> and
+  // meta-keywords — left blank, the page falls back to the title above
+  // (which is usually already keyword-rich: type + city + neighborhood).
+  // Lets an agent target a specific search phrase on a priority listing
+  // without rewriting the on-page title shown to visitors.
+  seoTitle    String?
+  seoKeywords String?
+
   transactionType TransactionType
   propertyType    PropertyType
   status          PropertyStatus @default(DRAFT)
