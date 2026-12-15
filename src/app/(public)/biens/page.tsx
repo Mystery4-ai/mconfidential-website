@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   searchProperties,
   getDistinctCities,
+  buildBiensQueryString,
   PropertySearchParams,
   AmenityKey,
   AMENITY_LABELS,
@@ -52,31 +53,6 @@ function parseParams(raw: RawParams): PropertySearchParams {
     sort: SORT_OPTIONS.includes(sort as SortOption) && sort !== "recent" ? (sort as SortOption) : undefined,
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
-}
-
-// Shared by the canonical tag and pagination links so a filtered view (e.g.
-// ?city=Casablanca) always declares itself, rather than silently collapsing
-// into a canonical for plain /biens — which told Google every filtered page
-// was a duplicate of the unfiltered one, and it stopped indexing them. Sort
-// order is deliberately excluded from the canonical (passed separately
-// below): a reordered list is the same content, not a distinct page, so
-// every sort variant should canonicalize to the same unsorted URL.
-function buildBiensQueryString(params: PropertySearchParams, includeSort = true): string {
-  const qs = new URLSearchParams();
-  if (params.transaction) qs.set("transaction", params.transaction);
-  if (params.type) qs.set("type", params.type);
-  if (params.city) qs.set("city", params.city);
-  if (params.neighborhood) qs.set("neighborhood", params.neighborhood);
-  if (params.minPrice) qs.set("minPrice", String(params.minPrice));
-  if (params.maxPrice) qs.set("maxPrice", String(params.maxPrice));
-  if (params.minSurface) qs.set("minSurface", String(params.minSurface));
-  if (params.maxSurface) qs.set("maxSurface", String(params.maxSurface));
-  if (params.bedrooms) qs.set("bedrooms", String(params.bedrooms));
-  for (const a of params.amenities ?? []) qs.append("amenities", a);
-  if (includeSort && params.sort) qs.set("sort", params.sort);
-  if (params.page && params.page > 1) qs.set("page", String(params.page));
-  const s = qs.toString();
-  return s ? `?${s}` : "";
 }
 
 export async function generateMetadata({

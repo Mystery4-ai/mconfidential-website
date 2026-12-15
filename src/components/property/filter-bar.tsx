@@ -1,12 +1,72 @@
 "use client";
 
+import Link from "next/link";
+import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { propertyTypeLabels } from "@/lib/labels";
+import { propertyTypeLabels, formatPrice, formatSurface } from "@/lib/labels";
 import { neighborhoodDirectory } from "@/lib/neighborhoods";
-import { PropertySearchParams, AMENITY_LABELS, AmenityKey } from "@/lib/properties";
+import { PropertySearchParams, AMENITY_LABELS, AmenityKey, buildBiensQueryString } from "@/lib/properties";
 
 const fieldClass =
   "w-full rounded-sm border border-border bg-ivory px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-1 focus:ring-olive focus:border-olive";
+
+type Chip = { label: string; removeHref: string };
+
+// Each chip clears only its own criterion, independently of the others —
+// e.g. removing the city chip leaves a neighborhood chip (if any) exactly
+// as visible and in control as it already was, rather than silently
+// cascading a second change the visitor didn't ask for.
+function buildActiveFilterChips(current: PropertySearchParams): Chip[] {
+  const hrefWithout = (overrides: Partial<PropertySearchParams>) =>
+    `/biens${buildBiensQueryString({ ...current, ...overrides, page: undefined })}`;
+
+  const chips: Chip[] = [];
+
+  if (current.transaction) {
+    chips.push({
+      label: current.transaction === "SALE" ? "À vendre" : "À louer",
+      removeHref: hrefWithout({ transaction: undefined }),
+    });
+  }
+  if (current.type) {
+    chips.push({ label: propertyTypeLabels[current.type], removeHref: hrefWithout({ type: undefined }) });
+  }
+  if (current.city) {
+    chips.push({ label: current.city, removeHref: hrefWithout({ city: undefined }) });
+  }
+  if (current.neighborhood) {
+    chips.push({ label: current.neighborhood, removeHref: hrefWithout({ neighborhood: undefined }) });
+  }
+  if (current.bedrooms) {
+    chips.push({ label: `${current.bedrooms}+ chambres`, removeHref: hrefWithout({ bedrooms: undefined }) });
+  }
+  if (current.minPrice || current.maxPrice) {
+    const label =
+      current.minPrice && current.maxPrice
+        ? `${formatPrice(current.minPrice)} – ${formatPrice(current.maxPrice)}`
+        : current.minPrice
+          ? `Dès ${formatPrice(current.minPrice)}`
+          : `Jusqu’à ${formatPrice(current.maxPrice!)}`;
+    chips.push({ label, removeHref: hrefWithout({ minPrice: undefined, maxPrice: undefined }) });
+  }
+  if (current.minSurface || current.maxSurface) {
+    const label =
+      current.minSurface && current.maxSurface
+        ? `${formatSurface(current.minSurface)} – ${formatSurface(current.maxSurface)}`
+        : current.minSurface
+          ? `Dès ${formatSurface(current.minSurface)}`
+          : `Jusqu’à ${formatSurface(current.maxSurface)}`;
+    chips.push({ label, removeHref: hrefWithout({ minSurface: undefined, maxSurface: undefined }) });
+  }
+  for (const a of current.amenities ?? []) {
+    chips.push({
+      label: AMENITY_LABELS[a],
+      removeHref: hrefWithout({ amenities: (current.amenities ?? []).filter((x) => x !== a) }),
+    });
+  }
+
+  return chips;
+}
 
 export function FilterBar({
   cities,
@@ -16,6 +76,7 @@ export function FilterBar({
   current: PropertySearchParams;
 }) {
   const router = useRouter();
+  const chips = buildActiveFilterChips(current);
 
   // A plain HTML form submits every field, even empty ones, producing URLs
   // like /biens?transaction=&type=&city=&...&amenities=pool — correct but
@@ -37,16 +98,33 @@ export function FilterBar({
   }
 
   return (
-    <details className="border border-border bg-white/40 lg:[&>summary]:hidden lg:[&>form]:!block">
-      <summary className="cursor-pointer list-none px-5 py-3 text-sm font-medium text-charcoal lg:hidden">
-        Filtrer les biens
-      </summary>
-      <form
-        action="/biens"
-        method="get"
-        onSubmit={handleSubmit}
-        className="grid grid-cols-2 gap-3 p-5 pt-0 lg:grid-cols-4 lg:pt-5"
-      >
+    <div>
+      {chips.length > 0 && (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {chips.map((chip) => (
+            <Link
+              key={chip.label}
+              href={chip.removeHref}
+              className="flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-xs text-charcoal transition-colors hover:border-charcoal"
+            >
+              {chip.label}
+              <X size={13} strokeWidth={1.5} className="text-charcoal-soft" />
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <details className="border border-border bg-white/40 lg:[&>summary]:hidden lg:[&>form]:!block">
+        <summary className="cursor-pointer list-none px-5 py-3 text-sm font-medium text-charcoal lg:hidden">
+          {chips.length > 0 ? `Filtrer les biens (${chips.length})` : "Filtrer les biens"}
+        </summary>
+        <form
+          key={JSON.stringify(current)}
+          action="/biens"
+          method="get"
+          onSubmit={handleSubmit}
+          className="grid grid-cols-1 gap-3 p-5 pt-0 sm:grid-cols-2 lg:grid-cols-4 lg:pt-5"
+        >
         <select name="transaction" defaultValue={current.transaction ?? ""} className={fieldClass}>
           <option value="">Acheter ou louer</option>
           <option value="SALE">Acheter</option>
@@ -150,7 +228,8 @@ export function FilterBar({
         >
           Appliquer les filtres
         </button>
-      </form>
-    </details>
+        </form>
+      </details>
+    </div>
   );
 }
