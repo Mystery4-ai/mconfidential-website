@@ -17,17 +17,25 @@ const guides = [
   {
     href: "/guides/acheter-au-maroc",
     title: "Acheter un bien immobilier au Maroc",
-    excerpt: "Les grandes étapes d’un achat immobilier, du compromis à la signature chez le notaire.",
+    excerpt: "Le guide complet : marché, non-résidents, financement, frais, documents et signature.",
   },
   {
     href: "/guides/vendre-au-maroc",
     title: "Vendre un bien immobilier au Maroc",
-    excerpt: "Estimation, mise en valeur, négociation : les étapes clés pour une vente réussie.",
+    excerpt: "Estimation, dossier de vente, mise en valeur, négociation et fiscalité.",
   },
   {
     href: "/guides/louer-au-maroc",
     title: "Louer un bien immobilier au Maroc",
-    excerpt: "Ce qu’il faut savoir avant de signer un bail, côté locataire comme côté propriétaire.",
+    excerpt: "Dossier locataire, bail, dépôt de garantie, charges, meublé ou vide.",
+  },
+];
+
+const lifestyleGuides = [
+  {
+    href: "/guides/ou-vivre-a-casablanca",
+    title: "Où vivre à Casablanca",
+    excerpt: "Le guide des quartiers par profil : familles, jeunes actifs, bord de mer, affaires.",
   },
 ];
 
@@ -51,8 +59,27 @@ export default function GuidesPage() {
           votre consultant M. Confidential les adapte ensuite à votre situation.
         </p>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-10 text-xs font-medium uppercase tracking-wide text-charcoal-soft">
+          Démarches
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((g) => (
+            <Link
+              key={g.href}
+              href={g.href}
+              className="block border border-border p-6 transition-colors hover:border-charcoal"
+            >
+              <p className="font-serif text-xl">{g.title}</p>
+              <p className="mt-2 text-sm text-charcoal-soft">{g.excerpt}</p>
+            </Link>
+          ))}
+        </div>
+
+        <p className="mt-12 text-xs font-medium uppercase tracking-wide text-charcoal-soft">
+          Vivre au Maroc
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {lifestyleGuides.map((g) => (
             <Link
               key={g.href}
               href={g.href}

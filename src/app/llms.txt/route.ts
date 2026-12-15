@@ -73,6 +73,7 @@ export async function GET() {
     `- ${SITE_URL}/estimation — request a property valuation`,
     `- ${SITE_URL}/agence — about the agency, values, process, and team`,
     `- ${SITE_URL}/guides — practical guides: buying, selling, and renting in Morocco`,
+    `- ${SITE_URL}/guides/ou-vivre-a-casablanca — which Casablanca neighborhood fits which profile`,
     `- ${SITE_URL}/contact — contact the agency`,
     "",
     `## Current listings (${listings.length} of ${propertyCount} shown)`,

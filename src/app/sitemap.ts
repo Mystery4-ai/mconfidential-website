@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/guides/acheter-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/guides/vendre-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/guides/louer-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/guides/ou-vivre-a-casablanca`, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
