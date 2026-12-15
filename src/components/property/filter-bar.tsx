@@ -16,6 +16,7 @@ import {
   SquareParking,
   Snowflake,
   Sofa,
+  SlidersHorizontal,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { propertyTypeLabels, formatPrice, formatSurface } from "@/lib/labels";
@@ -207,7 +208,7 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
         </select>
       </div>
 
-      <div className="col-span-1 flex flex-wrap items-center gap-x-4 gap-y-2 py-1 sm:col-span-2 lg:col-span-4">
+      <div className="col-span-1 flex flex-wrap items-center gap-x-4 gap-y-2 py-1 sm:col-span-2">
         {(Object.entries(AMENITY_LABELS) as [AmenityKey, string][]).map(([value, label]) => {
           const Icon = AMENITY_ICONS[value];
           return (
@@ -228,7 +229,7 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
 
       <button
         type="submit"
-        className="col-span-1 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive sm:col-span-2 lg:col-span-4"
+        className="col-span-1 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive sm:col-span-2"
       >
         Appliquer les filtres
       </button>
@@ -265,8 +266,6 @@ export function FilterBar({
     router.push(s ? `/biens?${s}` : "/biens");
   }
 
-  const formClassName = "grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4";
-
   return (
     <div>
       {chips.length > 0 && (
@@ -284,33 +283,43 @@ export function FilterBar({
         </div>
       )}
 
-      {/* Mobile/tablet: collapsed by default behind a native <details> toggle.
-          Entirely absent at the lg breakpoint (not just visually hidden) —
-          modern Chrome hides closed <details> content via an internal
+      {/* Mobile/tablet: a compact icon-only trigger (not a full-width bar) —
+          collapsed by default behind a native <details> toggle. Entirely
+          absent at the lg breakpoint (not just visually hidden) — modern
+          Chrome hides closed <details> content via an internal
           content-visibility mechanism that a CSS `display` override on a
           child can't undo, so a single "force open past lg" trick doesn't
-          work. Desktop gets its own always-visible copy below instead. */}
-      <details className="border border-border bg-white/40 lg:hidden">
-        <summary className="cursor-pointer list-none px-5 py-3 text-sm font-medium text-charcoal">
-          {chips.length > 0 ? `Filtrer les biens (${chips.length})` : "Filtrer les biens"}
+          work. Desktop gets its own always-visible sidebar copy below. */}
+      <details className="lg:hidden">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm border border-border bg-white px-3 py-2.5">
+          <SlidersHorizontal size={18} strokeWidth={1.5} className="text-charcoal" />
+          <span className="sr-only">Filtrer les biens</span>
+          {chips.length > 0 && (
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-charcoal text-xs font-medium text-ivory">
+              {chips.length}
+            </span>
+          )}
         </summary>
         <form
           key={`mobile-${JSON.stringify(current)}`}
           action="/biens"
           method="get"
           onSubmit={handleSubmit}
-          className={`${formClassName} pt-0`}
+          className="mt-2 grid grid-cols-1 gap-3 border border-border bg-white/40 p-5 sm:grid-cols-2"
         >
           <FilterFields cities={cities} current={current} />
         </form>
       </details>
 
+      {/* Desktop: always-visible sidebar, single column (narrow fixed-width
+          column set by the page layout), per request to move the filter off
+          the full-width bar and onto the right side. */}
       <form
         key={`desktop-${JSON.stringify(current)}`}
         action="/biens"
         method="get"
         onSubmit={handleSubmit}
-        className={`hidden border border-border bg-white/40 lg:grid ${formClassName}`}
+        className="hidden grid-cols-1 gap-3 border border-border bg-white/40 p-5 lg:grid"
       >
         <FilterFields cities={cities} current={current} />
       </form>

@@ -106,23 +106,34 @@ export default async function PropertiesPage({
         </p>
       </div>
 
-      <div className="mb-10">
-        <FilterBar cities={cities} current={params} />
-      </div>
-
-      {items.length === 0 ? (
-        <p className="py-16 text-center text-charcoal-soft">
-          Aucun bien ne correspond à ces critères. Essayez d’élargir votre recherche.
-        </p>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((property) => (
-            <PropertyCard key={property.slug} property={property} />
-          ))}
+      <div className="lg:grid lg:grid-cols-[1fr_300px] lg:items-start lg:gap-10">
+        {/* `order-*` utilities only take effect inside a flex/grid container,
+            and this wrapper is only `grid` from `lg:` up — below that it's
+            plain block flow, where children render in source order
+            regardless of `order` classes. So this has to come FIRST in the
+            JSX (filter above the grid, collapsed by default on mobile) and
+            get pushed to the right only at `lg:` via `lg:order-2`, rather
+            than relying on `order-1`/`order-2` to do that job everywhere. */}
+        <div className="mb-10 lg:sticky lg:top-24 lg:order-2 lg:mb-0">
+          <FilterBar cities={cities} current={params} />
         </div>
-      )}
 
-      <Pagination page={page} pageCount={pageCount} buildHref={buildHref} />
+        <div className="lg:order-1">
+          {items.length === 0 ? (
+            <p className="py-16 text-center text-charcoal-soft">
+              Aucun bien ne correspond à ces critères. Essayez d’élargir votre recherche.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {items.map((property) => (
+                <PropertyCard key={property.slug} property={property} />
+              ))}
+            </div>
+          )}
+
+          <Pagination page={page} pageCount={pageCount} buildHref={buildHref} />
+        </div>
+      </div>
     </Container>
   );
 }
