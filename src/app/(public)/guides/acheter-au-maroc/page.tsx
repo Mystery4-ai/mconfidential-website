@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { LinkButton } from "@/components/ui/button";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ui/breadcrumbs";
+import { jsonLdScript } from "@/lib/json-ld";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mconfidential.ma";
 
 export const metadata: Metadata = {
   title: "Acheter un bien immobilier au Maroc",
@@ -9,11 +13,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guides/acheter-au-maroc" },
 };
 
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Guides", href: "/guides" },
+  { label: "Acheter au Maroc" },
+];
+
 export default function BuyingGuidePage() {
   return (
     <Container className="py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(breadcrumbItems, SITE_URL)) }}
+      />
       <div className="mx-auto max-w-2xl">
-        <h1 className="font-serif text-3xl">Acheter un bien immobilier au Maroc</h1>
+        <Breadcrumbs items={breadcrumbItems} />
+        <h1 className="mt-4 font-serif text-3xl">Acheter un bien immobilier au Maroc</h1>
 
         <div className="mt-8 space-y-6 leading-relaxed text-charcoal-soft">
           <p>

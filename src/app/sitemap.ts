@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/estimation`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/guides`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE_URL}/guides/acheter-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/guides/vendre-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/guides/louer-au-maroc`, changeFrequency: "yearly", priority: 0.3 },
   ];
 

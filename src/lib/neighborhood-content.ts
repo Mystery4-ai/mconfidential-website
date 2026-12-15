@@ -147,6 +147,13 @@ export const neighborhoodDescriptions: Record<string, NeighborhoodProfile> = {
     parks: "Rues résidentielles arborées et jardins privés caractéristiques du secteur.",
     dining: "Commerces de proximité et restaurants des quartiers voisins.",
   },
+  "Tamaris 2": {
+    story:
+      "Tamaris 2 prolonge le secteur résidentiel de Tamaris du côté de Dar Bouazza, avec des villas plus récentes et un cadre de vie calme à proximité du littoral.",
+    schools: "Écoles en développement avec la croissance résidentielle du secteur de Dar Bouazza.",
+    parks: "Rues résidentielles arborées et jardins privés, à quelques minutes du littoral.",
+    dining: "Restaurants et commerces du secteur de Dar Bouazza à proximité.",
+  },
 
   // Marrakech
   "Guéliz": {
