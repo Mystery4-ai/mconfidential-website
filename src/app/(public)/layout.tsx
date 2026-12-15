@@ -53,12 +53,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <SiteHeader logoUrl={settings.logoUrl} agencyName={settings.agencyName} />
       <main className="flex-1">{children}</main>
       <SiteFooter settings={settings} cities={cities} />
-      <StickyContactCta
-        phone={settings.phone}
-        whatsapp={settings.whatsapp}
-        instagramUrl={settings.instagramUrl}
-        facebookUrl={settings.facebookUrl}
-      />
+      <StickyContactCta phone={settings.phone} whatsapp={settings.whatsapp} />
     </>
   );
 }

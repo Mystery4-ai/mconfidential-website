@@ -1,14 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { X } from "lucide-react";
+import {
+  X,
+  Tag,
+  Building2,
+  MapPin,
+  BedDouble,
+  Banknote,
+  Ruler,
+  ArrowUpDown,
+  Waves,
+  Trees,
+  Sun,
+  SquareParking,
+  Snowflake,
+  Sofa,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { propertyTypeLabels, formatPrice, formatSurface } from "@/lib/labels";
-import { neighborhoodDirectory } from "@/lib/neighborhoods";
+import { sortedUniqueNeighborhoods } from "@/lib/neighborhoods";
 import { PropertySearchParams, AMENITY_LABELS, AmenityKey, buildBiensQueryString } from "@/lib/properties";
 
 const fieldClass =
-  "w-full rounded-sm border border-border bg-ivory px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-1 focus:ring-olive focus:border-olive";
+  "w-full rounded-sm border border-border bg-ivory py-2.5 pl-9 pr-3 text-sm text-charcoal focus:outline-none focus:ring-1 focus:ring-olive focus:border-olive";
+
+const iconClass = "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-soft";
+
+const AMENITY_ICONS: Record<AmenityKey, typeof Waves> = {
+  pool: Waves,
+  garden: Trees,
+  terrace: Sun,
+  parking: SquareParking,
+  ac: Snowflake,
+  furnished: Sofa,
+};
 
 type Chip = { label: string; removeHref: string };
 
@@ -77,6 +103,7 @@ export function FilterBar({
 }) {
   const router = useRouter();
   const chips = buildActiveFilterChips(current);
+  const neighborhoods = sortedUniqueNeighborhoods();
 
   // A plain HTML form submits every field, even empty ones, producing URLs
   // like /biens?transaction=&type=&city=&...&amenities=pool — correct but
@@ -125,109 +152,139 @@ export function FilterBar({
           onSubmit={handleSubmit}
           className="grid grid-cols-1 gap-3 p-5 pt-0 sm:grid-cols-2 lg:grid-cols-4 lg:pt-5"
         >
-        <select name="transaction" defaultValue={current.transaction ?? ""} className={fieldClass}>
-          <option value="">Acheter ou louer</option>
-          <option value="SALE">Acheter</option>
-          <option value="RENT">Louer</option>
-        </select>
+          <div className="relative">
+            <Tag size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="transaction" defaultValue={current.transaction ?? ""} className={fieldClass}>
+              <option value="">Acheter ou louer</option>
+              <option value="SALE">Acheter</option>
+              <option value="RENT">Louer</option>
+            </select>
+          </div>
 
-        <select name="type" defaultValue={current.type ?? ""} className={fieldClass}>
-          <option value="">Tous types</option>
-          {Object.entries(propertyTypeLabels).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+          <div className="relative">
+            <Building2 size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="type" defaultValue={current.type ?? ""} className={fieldClass}>
+              <option value="">Tous types</option>
+              {Object.entries(propertyTypeLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <select name="city" defaultValue={current.city ?? ""} className={fieldClass}>
-          <option value="">Toutes les villes</option>
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
-          ))}
-        </select>
+          <div className="relative">
+            <MapPin size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="city" defaultValue={current.city ?? ""} className={fieldClass}>
+              <option value="">Toutes les villes</option>
+              {cities.map((city) => (
+                <option key={city} value={city}>
+                  {city}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <select name="neighborhood" defaultValue={current.neighborhood ?? ""} className={fieldClass}>
-          <option value="">Tous les quartiers</option>
-          {neighborhoodDirectory.map((group) => (
-            <optgroup key={group.city} label={group.city}>
-              {group.neighborhoods.map((n) => (
+          <div className="relative">
+            <MapPin size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="neighborhood" defaultValue={current.neighborhood ?? ""} className={fieldClass}>
+              <option value="">Tous les quartiers</option>
+              {neighborhoods.map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
               ))}
-            </optgroup>
-          ))}
-        </select>
+            </select>
+          </div>
 
-        <select name="bedrooms" defaultValue={current.bedrooms?.toString() ?? ""} className={fieldClass}>
-          <option value="">Chambres (min.)</option>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n}+
-            </option>
-          ))}
-        </select>
+          <div className="relative">
+            <BedDouble size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="bedrooms" defaultValue={current.bedrooms?.toString() ?? ""} className={fieldClass}>
+              <option value="">Chambres (min.)</option>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <option key={n} value={n}>
+                  {n}+
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <input
-          type="number"
-          name="minPrice"
-          placeholder="Prix min."
-          defaultValue={current.minPrice ?? ""}
-          className={fieldClass}
-        />
-        <input
-          type="number"
-          name="maxPrice"
-          placeholder="Prix max."
-          defaultValue={current.maxPrice ?? ""}
-          className={fieldClass}
-        />
+          <div className="relative">
+            <Banknote size={16} strokeWidth={1.5} className={iconClass} />
+            <input
+              type="number"
+              name="minPrice"
+              placeholder="Prix min."
+              defaultValue={current.minPrice ?? ""}
+              className={fieldClass}
+            />
+          </div>
+          <div className="relative">
+            <Banknote size={16} strokeWidth={1.5} className={iconClass} />
+            <input
+              type="number"
+              name="maxPrice"
+              placeholder="Prix max."
+              defaultValue={current.maxPrice ?? ""}
+              className={fieldClass}
+            />
+          </div>
 
-        <input
-          type="number"
-          name="minSurface"
-          placeholder="Surface min. (m²)"
-          defaultValue={current.minSurface ?? ""}
-          className={fieldClass}
-        />
-        <input
-          type="number"
-          name="maxSurface"
-          placeholder="Surface max. (m²)"
-          defaultValue={current.maxSurface ?? ""}
-          className={fieldClass}
-        />
+          <div className="relative">
+            <Ruler size={16} strokeWidth={1.5} className={iconClass} />
+            <input
+              type="number"
+              name="minSurface"
+              placeholder="Surface min. (m²)"
+              defaultValue={current.minSurface ?? ""}
+              className={fieldClass}
+            />
+          </div>
+          <div className="relative">
+            <Ruler size={16} strokeWidth={1.5} className={iconClass} />
+            <input
+              type="number"
+              name="maxSurface"
+              placeholder="Surface max. (m²)"
+              defaultValue={current.maxSurface ?? ""}
+              className={fieldClass}
+            />
+          </div>
 
-        <select name="sort" defaultValue={current.sort ?? "recent"} className={fieldClass}>
-          <option value="recent">Plus récents</option>
-          <option value="price_asc">Prix croissant</option>
-          <option value="price_desc">Prix décroissant</option>
-        </select>
+          <div className="relative">
+            <ArrowUpDown size={16} strokeWidth={1.5} className={iconClass} />
+            <select name="sort" defaultValue={current.sort ?? "recent"} className={fieldClass}>
+              <option value="recent">Plus récents</option>
+              <option value="price_asc">Prix croissant</option>
+              <option value="price_desc">Prix décroissant</option>
+            </select>
+          </div>
 
-        <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 py-1 lg:col-span-4">
-          {(Object.entries(AMENITY_LABELS) as [AmenityKey, string][]).map(([value, label]) => (
-            <label key={value} className="flex items-center gap-1.5 text-sm text-charcoal">
-              <input
-                type="checkbox"
-                name="amenities"
-                value={value}
-                defaultChecked={current.amenities?.includes(value)}
-                className="accent-olive"
-              />
-              {label}
-            </label>
-          ))}
-        </div>
+          <div className="col-span-1 flex flex-wrap items-center gap-x-4 gap-y-2 py-1 sm:col-span-2 lg:col-span-4">
+            {(Object.entries(AMENITY_LABELS) as [AmenityKey, string][]).map(([value, label]) => {
+              const Icon = AMENITY_ICONS[value];
+              return (
+                <label key={value} className="flex items-center gap-1.5 text-sm text-charcoal">
+                  <input
+                    type="checkbox"
+                    name="amenities"
+                    value={value}
+                    defaultChecked={current.amenities?.includes(value)}
+                    className="accent-olive"
+                  />
+                  <Icon size={15} strokeWidth={1.5} className="text-charcoal-soft" />
+                  {label}
+                </label>
+              );
+            })}
+          </div>
 
-        <button
-          type="submit"
-          className="col-span-2 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive lg:col-span-4"
-        >
-          Appliquer les filtres
-        </button>
+          <button
+            type="submit"
+            className="col-span-1 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive sm:col-span-2 lg:col-span-4"
+          >
+            Appliquer les filtres
+          </button>
         </form>
       </details>
     </div>

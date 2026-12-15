@@ -24,7 +24,6 @@ export const neighborhoodDirectory: { city: string; neighborhoods: string[] }[] 
       "Casanearshore",
       "Sidi Belyout",
       "Bouskoura",
-      "Dar Bouazza",
       "Casablanca Finance City (CFC)",
       "Roches Noires",
       "Longchamps",
@@ -34,13 +33,8 @@ export const neighborhoodDirectory: { city: string; neighborhoods: string[] }[] 
     ],
   },
   {
-    // Dar Bouazza is listed on properties both as its own city and as a
-    // Casablanca-area neighborhood (real-world ambiguity: it's sometimes
-    // treated as a southwestern Casablanca suburb, sometimes its own town) —
-    // this group covers the former so those listings get a neighborhood
-    // page too, not just the generic /villes/Dar Bouazza page.
     city: "Dar Bouazza",
-    neighborhoods: ["Dar Bouazza", "Marina Blanca"],
+    neighborhoods: ["Dar Bouazza", "Tamaris 2", "Marina Blanca"],
   },
   {
     city: "Marrakech",
@@ -64,4 +58,15 @@ export const neighborhoodDirectory: { city: string; neighborhoods: string[] }[] 
 
 export function allNeighborhoods() {
   return neighborhoodDirectory.flatMap((g) => g.neighborhoods);
+}
+
+// A flat, deduplicated, alphabetized list for the filter dropdowns — the
+// city-grouped optgroups used to surface the same neighborhood name twice
+// when it legitimately belonged to more than one city group (e.g. "Dar
+// Bouazza" under both the Casablanca and Dar Bouazza groups), which looked
+// like a data bug in the <select>. A flat list sidesteps that entirely and
+// is simpler to scan on mobile. The city/neighborhood directory pages still
+// use the grouped structure above, where the city association matters.
+export function sortedUniqueNeighborhoods() {
+  return [...new Set(allNeighborhoods())].sort((a, b) => a.localeCompare(b, "fr"));
 }
