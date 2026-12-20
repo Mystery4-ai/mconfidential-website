@@ -112,6 +112,13 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "nestpro.s3.eu-west-3.amazonaws.com",
       },
+      {
+        // Decorative (non-listing) imagery generated for the Stitch homepage
+        // redesign — hero background, agency portrait, etc. Never used for
+        // actual property photos, which stay on their own real hosts above.
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+      },
     ],
   },
   turbopack: {

@@ -22,8 +22,22 @@
   --color-status-archived: #7a4a3a;
   --color-status-sold: #6b4a3a;
 
+  /*
+   * "Quiet Architectural Prestige" palette, from the Stitch homepage
+   * redesign — added alongside the tokens above rather than replacing them,
+   * since the redesign is being rolled out page by page. New sections use
+   * these; untouched pages keep the ivory/charcoal/olive tokens above until
+   * their own pass.
+   */
+  --color-stone-travertine: #f3efea;
+  --color-stone-sand: #eae4dc;
+  --color-brass-accent: #d4af37;
+  --color-brass-light: #e9dfce;
+  --color-espresso-deep: #12100e;
+  --color-sage: #4a5d4e;
+
   --font-serif: "Bodoni Moda", serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -40,6 +54,13 @@
   --color-status-published: var(--color-status-published);
   --color-status-archived: var(--color-status-archived);
   --color-status-sold: var(--color-status-sold);
+
+  --color-stone-travertine: var(--color-stone-travertine);
+  --color-stone-sand: var(--color-stone-sand);
+  --color-brass-accent: var(--color-brass-accent);
+  --color-brass-light: var(--color-brass-light);
+  --color-espresso-deep: var(--color-espresso-deep);
+  --color-sage: var(--color-sage);
 
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
@@ -60,4 +81,25 @@ h4 {
   font-family: var(--font-serif);
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+/* Institutional partners logo marquee — the track is the logo list
+   duplicated twice, scrolled exactly -50% so the loop point is invisible. */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
 }

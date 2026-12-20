@@ -66,6 +66,7 @@ export function SiteFooter({
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/biens?transaction=SALE" className="text-charcoal-soft hover:text-charcoal">Acheter</Link></li>
             <li><Link href="/biens?transaction=RENT" className="text-charcoal-soft hover:text-charcoal">Louer</Link></li>
+            <li><Link href="/#cercle-prive" className="text-charcoal-soft hover:text-charcoal">Off-Market</Link></li>
             <li><Link href="/estimation" className="text-charcoal-soft hover:text-charcoal">Estimer un bien</Link></li>
           </ul>
         </div>
@@ -92,6 +93,7 @@ export function SiteFooter({
           <p className="text-xs font-medium uppercase tracking-wide text-charcoal-soft">Agence</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/agence" className="text-charcoal-soft hover:text-charcoal">À propos</Link></li>
+            <li><Link href="/#partenaires" className="text-charcoal-soft hover:text-charcoal">Partenaires</Link></li>
             <li><Link href="/guides" className="text-charcoal-soft hover:text-charcoal">Guides</Link></li>
             <li><Link href="/contact" className="text-charcoal-soft hover:text-charcoal">Contact</Link></li>
           </ul>

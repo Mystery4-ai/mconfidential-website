@@ -18,12 +18,12 @@ export function SiteHeader({
           <Logo logoUrl={logoUrl} agencyName={agencyName} />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-charcoal-soft transition-colors hover:text-charcoal"
+              className="whitespace-nowrap text-sm text-charcoal-soft transition-colors hover:text-charcoal"
             >
               {link.label}
             </Link>

@@ -70,10 +70,9 @@ export function StickyContactCta({
             target="_blank"
             rel="noreferrer"
             aria-label="Contacter M. Confidential sur WhatsApp"
-            title="WhatsApp"
-            className={cn(ROUND_BUTTON, "bg-[#25D366] text-white")}
+            className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-lg transition-transform hover:scale-105"
           >
-            <WhatsAppIcon size={22} />
+            <WhatsAppIcon size={18} /> Private Desk
           </a>
         )}
       </div>
