@@ -1,9 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BedDouble, Bath, Ruler, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  BedDouble,
+  Bath,
+  Ruler,
+  MapPin,
+  Building2,
+  Home,
+  Castle,
+  Gem,
+  LandPlot,
+  Briefcase,
+  Store,
+  Warehouse,
+} from "lucide-react";
 import { formatPrice, formatSurface, propertyTypeLabels, transactionTypeLabels } from "@/lib/labels";
 import { AvailabilityBadge } from "@/components/ui/status-badge";
 import { Availability, PropertyType, TransactionType } from "@prisma/client";
+
+const PROPERTY_TYPE_ICONS: Record<PropertyType, typeof Home> = {
+  APARTMENT: Building2,
+  HOUSE: Home,
+  VILLA: Castle,
+  RIAD: Gem,
+  LAND: LandPlot,
+  OFFICE: Briefcase,
+  COMMERCIAL: Store,
+  BUILDING: Warehouse,
+};
 
 export type PropertyCardData = {
   slug: string;
@@ -26,6 +51,7 @@ export function PropertyCard({ property }: { property: PropertyCardData }) {
   const notAvailable = property.availability !== "AVAILABLE";
 
   const isSale = property.transactionType === "SALE";
+  const TypeIcon = PROPERTY_TYPE_ICONS[property.propertyType];
 
   return (
     <Link
@@ -71,11 +97,12 @@ export function PropertyCard({ property }: { property: PropertyCardData }) {
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-5">
         <div>
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-charcoal-soft">
+          <p className="mb-1.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-charcoal-soft">
+            <MapPin size={12} strokeWidth={1.5} className="shrink-0" />
             {property.neighborhood ? `${property.neighborhood}, ` : ""}
             {property.city}
           </p>
-          <p className="font-serif text-lg leading-snug text-charcoal line-clamp-2">
+          <p className="font-serif text-lg font-bold leading-snug text-charcoal line-clamp-2">
             {property.title}
           </p>
           <div className="mt-3 flex items-center gap-4 text-sm text-charcoal-soft">
@@ -106,7 +133,7 @@ export function PropertyCard({ property }: { property: PropertyCardData }) {
               )}
             </p>
             <p className="flex items-center gap-1 text-xs text-charcoal-soft">
-              <MapPin size={12} strokeWidth={1.5} /> {propertyTypeLabels[property.propertyType]}
+              <TypeIcon size={13} strokeWidth={1.5} /> {propertyTypeLabels[property.propertyType]}
             </p>
           </div>
           <span className="flex w-full items-center justify-between rounded-xl bg-espresso-deep px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-travertine transition-colors group-hover:bg-black">

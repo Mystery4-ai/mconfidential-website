@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
+import { Besley, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const bodoniModa = Bodoni_Moda({
+const besley = Besley({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  // 400 covers every font-serif usage that doesn't ask for a weight (mostly
+  // smaller labels/stats, not actual headings) with a real loaded face
+  // instead of the browser faking bold from a face that isn't there; 700 is
+  // what h1-h4 and card titles use for genuine boldness.
+  weight: ["400", "700"],
+  style: ["normal"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -37,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${bodoniModa.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${besley.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-charcoal font-sans">
         {children}
