@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Building2, MapPin, Lock, Search } from "lucide-react";
 import { propertyTypeLabels } from "@/lib/labels";
 import { sortedUniqueNeighborhoods } from "@/lib/neighborhoods";
-import { BudgetFilter } from "./budget-filter";
+import { BudgetSlider } from "./budget-slider";
 
 const TABS = [
   { value: "SALE", label: "Acheter" },
@@ -18,12 +18,12 @@ type Tab = (typeof TABS)[number]["value"];
 export function HomeSearchForm({ cities }: { cities: string[] }) {
   const [tab, setTab] = useState<Tab>("SALE");
   const fieldClass =
-    "w-full rounded-sm bg-stone-sand/60 py-2.5 pl-9 pr-3.5 text-sm text-charcoal focus:outline-none focus:ring-1 focus:ring-brass-accent";
+    "w-full rounded-md bg-stone-sand/60 py-3 pl-9 pr-3.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-brass-accent";
   const iconClass = "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-soft";
   const neighborhoods = sortedUniqueNeighborhoods();
 
   return (
-    <div className="border border-border bg-white/95 p-5 shadow-sm backdrop-blur">
+    <div className="rounded-xl border border-border bg-white/95 p-6 shadow-xl backdrop-blur">
       {/* Off-Market has no searchable inventory of its own yet — it's a
           confidential, request-only portfolio, so selecting it swaps the
           submit action to a contact request instead of a /biens filter. */}
@@ -35,8 +35,8 @@ export function HomeSearchForm({ cities }: { cities: string[] }) {
             onClick={() => setTab(t.value)}
             className={
               tab === t.value
-                ? "flex items-center gap-1.5 rounded bg-espresso-deep px-4 py-2 text-xs font-semibold uppercase tracking-wide text-stone-travertine"
-                : "flex items-center gap-1.5 rounded bg-stone-sand/60 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-charcoal-soft hover:text-charcoal"
+                ? "flex items-center gap-1.5 rounded-md bg-espresso-deep px-4 py-2 text-xs font-semibold uppercase tracking-wide text-stone-travertine shadow-sm"
+                : "flex items-center gap-1.5 rounded-md bg-stone-sand/60 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-charcoal-soft transition-colors hover:text-charcoal"
             }
           >
             {t.value === "OFF_MARKET" && <Lock size={13} strokeWidth={1.5} />}
@@ -87,12 +87,12 @@ export function HomeSearchForm({ cities }: { cities: string[] }) {
           </select>
         </div>
 
-        <BudgetFilter />
+        <BudgetSlider />
 
         {tab === "OFF_MARKET" ? (
           <Link
             href="/contact"
-            className="flex items-center justify-center gap-2 rounded-sm bg-espresso-deep px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-stone-travertine transition-colors hover:bg-black"
+            className="flex items-center justify-center gap-2 rounded-md bg-espresso-deep px-5 py-3 text-sm font-semibold uppercase tracking-wide text-stone-travertine transition-colors hover:bg-black"
           >
             <Lock size={15} strokeWidth={1.5} />
             Accéder au catalogue privé
@@ -100,7 +100,7 @@ export function HomeSearchForm({ cities }: { cities: string[] }) {
         ) : (
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-sm bg-espresso-deep px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-stone-travertine transition-colors hover:bg-black"
+            className="flex items-center justify-center gap-2 rounded-md bg-espresso-deep px-5 py-3 text-sm font-semibold uppercase tracking-wide text-stone-travertine transition-colors hover:bg-black"
           >
             <Search size={15} strokeWidth={1.5} />
             Rechercher

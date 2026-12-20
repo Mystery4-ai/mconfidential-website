@@ -112,10 +112,13 @@ const alliances = [
   },
 ];
 
-// Decorative imagery only (hero background, agency portrait) — never used
-// for actual property photos, which always come from real listing data.
+// Real listing photo (Ain Diab ocean-view villa terrace) — the previous hero
+// image was an AI-generated Stitch placeholder that had hallucinated fake UI
+// text baked into the pixels (a phantom "M. Confidential / Home / Expertise"
+// navbar), which read as a visible glitch once scaled up full-bleed.
 const HERO_IMAGE =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDzaZxKX-_RxPJZzKCPESnmSxSUlwcYRqqPlE8B8eE4H_klfPgLZ1pTwkFNrL1d1FcSP9iPbMbntrH2T-S2iIhflBZrHkaHKwXQHz4YiuhitgjOwIgyPPhFQb6Tny6OvmPkiA5bybHmFzlxcxJC2cixa5-AeA-d4f4_lpeA3rX_3-P6GoX9OilohSpAO1WKNCFkd47ISEMoT2Vvol8b60Dx3AhGUu8xnlFGXEgUMagy";
+  "https://confidentiel.ma/wp-content/uploads/2026/03/Appartement-a-Louer-a-Racine-3-ch-avec-grande-terrasse-1.jpg";
+// Decorative only (agency portrait) — never used for actual property photos.
 const AGENCY_IMAGE =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuAS0Mktup9pHZwCRpd5bzvZ0q2eap97TAxoopN5ZoQFfd-voalKZbxoCDl3ZqJnEBS1GcEYI-Aq_zgOQP11yfLFdC8bSwOsW8npTbg8e5xGbszWbu8LeoP-rAsHEzkkpruImg9qJIlItSqoMtQpnwBmlfPMQTm4KW8AemiBDQhlNJklpRmm21I16TNQMC_EtqoCKa2-WRp64fxtmXyKP0T8Pcbi7vthIbLw7u_LMhhd";
 
@@ -148,23 +151,17 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-espresso-deep pb-16 pt-32 text-stone-travertine">
         <Image
           src={HERO_IMAGE}
-          alt="Villa de prestige à Anfa, Casablanca"
+          alt="Terrasse panoramique face à l’océan, villa à Casablanca"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-55"
+          className="object-cover opacity-65"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-espresso-deep/80 via-espresso-deep/55 to-espresso-deep" />
+        <div className="absolute inset-0 bg-gradient-to-b from-espresso-deep/75 via-espresso-deep/45 to-espresso-deep" />
 
         <Container className="relative z-10">
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-stone-sand" />
-              <span className="text-xs font-semibold uppercase tracking-wide text-stone-sand">
-                Casablanca • Dar Bouazza • Marrakech
-              </span>
-            </div>
-            <h1 className="font-serif text-4xl leading-tight md:text-6xl">
+            <h1 className="font-serif text-4xl font-bold leading-[1.05] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl md:text-7xl">
               {settings.heroHeadline || "Biens d’exception"}
             </h1>
             {settings.heroSubheadline && (
