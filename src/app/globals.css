@@ -36,7 +36,7 @@
   --color-espresso-deep: #12100e;
   --color-sage: #4a5d4e;
 
-  --font-serif: "Besley", serif;
+  --font-serif: "Gloock", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -79,7 +79,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-serif);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 

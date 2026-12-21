@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Besley, Plus_Jakarta_Sans } from "next/font/google";
+import { Gloock, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const besley = Besley({
+// Gloock only ships one weight (400) — its letterforms are drawn chunky/bold
+// by design, so unlike Besley there's no separate bold face to ask for (and
+// no point faking one: a font-weight:700 on a single-weight family just
+// triggers the browser's synthetic/faux bold, which looks worse than the
+// real 400 glyphs).
+const gloock = Gloock({
   variable: "--font-serif",
   subsets: ["latin"],
-  // 400 covers every font-serif usage that doesn't ask for a weight (mostly
-  // smaller labels/stats, not actual headings) with a real loaded face
-  // instead of the browser faking bold from a face that isn't there; 700 is
-  // what h1-h4 and card titles use for genuine boldness.
-  weight: ["400", "700"],
+  weight: "400",
   style: ["normal"],
 });
 
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${besley.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${gloock.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-charcoal font-sans">
         {children}

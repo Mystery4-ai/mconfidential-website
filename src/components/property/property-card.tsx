@@ -102,7 +102,7 @@ export function PropertyCard({ property }: { property: PropertyCardData }) {
             {property.neighborhood ? `${property.neighborhood}, ` : ""}
             {property.city}
           </p>
-          <p className="font-serif text-lg font-bold leading-snug text-charcoal line-clamp-2">
+          <p className="font-serif text-lg leading-snug text-charcoal line-clamp-2">
             {property.title}
           </p>
           <div className="mt-3 flex items-center gap-4 text-sm text-charcoal-soft">

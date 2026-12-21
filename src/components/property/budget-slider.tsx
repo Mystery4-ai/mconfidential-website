@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 const SLIDER_MIN = 0;
-const SLIDER_MAX = 20_000_000;
-const STEP = 100_000;
+const SLIDER_MAX = 100_000_000;
+const STEP = 500_000;
 
 function formatMAD(value: number) {
-  if (value >= SLIDER_MAX) return "20M DH+";
+  if (value >= SLIDER_MAX) return "100M DH+";
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 1)}M DH`;
   return `${new Intl.NumberFormat("fr-FR").format(value)} DH`;
 }
