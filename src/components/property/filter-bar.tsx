@@ -7,7 +7,6 @@ import {
   Building2,
   MapPin,
   BedDouble,
-  Banknote,
   Ruler,
   ArrowUpDown,
   Waves,
@@ -17,11 +16,14 @@ import {
   Snowflake,
   Sofa,
   SlidersHorizontal,
+  RotateCcw,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { propertyTypeLabels, formatPrice, formatSurface } from "@/lib/labels";
 import { sortedUniqueNeighborhoods } from "@/lib/neighborhoods";
 import { PropertySearchParams, AMENITY_LABELS, AmenityKey, buildBiensQueryString } from "@/lib/properties";
+import { BudgetSlider } from "./budget-slider";
+import { cn } from "@/lib/cn";
 
 const fieldClass =
   "w-full rounded-sm border border-border bg-ivory py-2.5 pl-9 pr-3 text-sm text-charcoal focus:outline-none focus:ring-1 focus:ring-olive focus:border-olive";
@@ -95,11 +97,32 @@ function buildActiveFilterChips(current: PropertySearchParams): Chip[] {
   return chips;
 }
 
-function FilterFields({ cities, current }: { cities: string[]; current: PropertySearchParams }) {
+function FilterFields({
+  cities,
+  current,
+  twoColumn,
+}: {
+  cities: string[];
+  current: PropertySearchParams;
+  // The mobile form really does become `sm:grid-cols-2`, so "full-width"
+  // elements there need `sm:col-span-2` to actually span both columns. The
+  // desktop sidebar form is `grid-cols-1` at every width — spanning 2
+  // columns that don't exist forces CSS Grid to invent an implicit second
+  // column to satisfy the span, which then pulls every other field into a
+  // 2-up layout too. Same component, so the span has to be conditional
+  // rather than baked into a shared class string.
+  twoColumn: boolean;
+}) {
   const neighborhoods = sortedUniqueNeighborhoods();
+  const fullWidth = twoColumn ? "sm:col-span-2" : "";
+  const sectionLabelClass = cn(
+    "col-span-1 mt-1 text-xs font-semibold uppercase tracking-wide text-charcoal-soft first:mt-0",
+    fullWidth
+  );
 
   return (
     <>
+      <p className={sectionLabelClass}>Transaction &amp; bien</p>
       <div className="relative">
         <Tag size={16} strokeWidth={1.5} className={iconClass} />
         <select name="transaction" defaultValue={current.transaction ?? ""} className={fieldClass}>
@@ -108,7 +131,6 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
           <option value="RENT">Louer</option>
         </select>
       </div>
-
       <div className="relative">
         <Building2 size={16} strokeWidth={1.5} className={iconClass} />
         <select name="type" defaultValue={current.type ?? ""} className={fieldClass}>
@@ -121,6 +143,7 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
         </select>
       </div>
 
+      <p className={sectionLabelClass}>Localisation</p>
       <div className="relative">
         <MapPin size={16} strokeWidth={1.5} className={iconClass} />
         <select name="city" defaultValue={current.city ?? ""} className={fieldClass}>
@@ -132,7 +155,6 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
           ))}
         </select>
       </div>
-
       <div className="relative">
         <MapPin size={16} strokeWidth={1.5} className={iconClass} />
         <select name="neighborhood" defaultValue={current.neighborhood ?? ""} className={fieldClass}>
@@ -145,39 +167,12 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
         </select>
       </div>
 
-      <div className="relative">
-        <BedDouble size={16} strokeWidth={1.5} className={iconClass} />
-        <select name="bedrooms" defaultValue={current.bedrooms?.toString() ?? ""} className={fieldClass}>
-          <option value="">Chambres (min.)</option>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n}+
-            </option>
-          ))}
-        </select>
+      <p className={sectionLabelClass}>Budget</p>
+      <div className={cn("col-span-1", fullWidth)}>
+        <BudgetSlider defaultMinPrice={current.minPrice} defaultMaxPrice={current.maxPrice} />
       </div>
 
-      <div className="relative">
-        <Banknote size={16} strokeWidth={1.5} className={iconClass} />
-        <input
-          type="number"
-          name="minPrice"
-          placeholder="Prix min."
-          defaultValue={current.minPrice ?? ""}
-          className={fieldClass}
-        />
-      </div>
-      <div className="relative">
-        <Banknote size={16} strokeWidth={1.5} className={iconClass} />
-        <input
-          type="number"
-          name="maxPrice"
-          placeholder="Prix max."
-          defaultValue={current.maxPrice ?? ""}
-          className={fieldClass}
-        />
-      </div>
-
+      <p className={sectionLabelClass}>Surface &amp; chambres</p>
       <div className="relative">
         <Ruler size={16} strokeWidth={1.5} className={iconClass} />
         <input
@@ -198,17 +193,20 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
           className={fieldClass}
         />
       </div>
-
-      <div className="relative">
-        <ArrowUpDown size={16} strokeWidth={1.5} className={iconClass} />
-        <select name="sort" defaultValue={current.sort ?? "recent"} className={fieldClass}>
-          <option value="recent">Plus récents</option>
-          <option value="price_asc">Prix croissant</option>
-          <option value="price_desc">Prix décroissant</option>
+      <div className={cn("relative col-span-1", fullWidth)}>
+        <BedDouble size={16} strokeWidth={1.5} className={iconClass} />
+        <select name="bedrooms" defaultValue={current.bedrooms?.toString() ?? ""} className={fieldClass}>
+          <option value="">Chambres (min.)</option>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <option key={n} value={n}>
+              {n}+
+            </option>
+          ))}
         </select>
       </div>
 
-      <div className="col-span-1 flex flex-wrap items-center gap-x-4 gap-y-2 py-1 sm:col-span-2">
+      <p className={sectionLabelClass}>Équipements</p>
+      <div className={cn("col-span-1 grid grid-cols-2 gap-x-3 gap-y-2.5", fullWidth)}>
         {(Object.entries(AMENITY_LABELS) as [AmenityKey, string][]).map(([value, label]) => {
           const Icon = AMENITY_ICONS[value];
           return (
@@ -220,16 +218,29 @@ function FilterFields({ cities, current }: { cities: string[]; current: Property
                 defaultChecked={current.amenities?.includes(value)}
                 className="accent-olive"
               />
-              <Icon size={15} strokeWidth={1.5} className="text-charcoal-soft" />
-              {label}
+              <Icon size={15} strokeWidth={1.5} className="shrink-0 text-charcoal-soft" />
+              <span className="truncate">{label}</span>
             </label>
           );
         })}
       </div>
 
+      <p className={sectionLabelClass}>Trier par</p>
+      <div className={cn("relative col-span-1", fullWidth)}>
+        <ArrowUpDown size={16} strokeWidth={1.5} className={iconClass} />
+        <select name="sort" defaultValue={current.sort ?? "recent"} className={fieldClass}>
+          <option value="recent">Plus récents</option>
+          <option value="price_asc">Prix croissant</option>
+          <option value="price_desc">Prix décroissant</option>
+        </select>
+      </div>
+
       <button
         type="submit"
-        className="col-span-1 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive sm:col-span-2"
+        className={cn(
+          "col-span-1 mt-1 bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-olive",
+          fullWidth
+        )}
       >
         Appliquer les filtres
       </button>
@@ -269,7 +280,7 @@ export function FilterBar({
   return (
     <div>
       {chips.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-2">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           {chips.map((chip) => (
             <Link
               key={chip.label}
@@ -280,6 +291,13 @@ export function FilterBar({
               <X size={13} strokeWidth={1.5} className="text-charcoal-soft" />
             </Link>
           ))}
+          <Link
+            href="/biens"
+            className="flex items-center gap-1 text-xs text-charcoal-soft underline underline-offset-4 hover:text-charcoal"
+          >
+            <RotateCcw size={12} strokeWidth={1.5} />
+            Réinitialiser
+          </Link>
         </div>
       )}
 
@@ -307,13 +325,14 @@ export function FilterBar({
           onSubmit={handleSubmit}
           className="mt-2 grid grid-cols-1 gap-3 border border-border bg-white/40 p-5 sm:grid-cols-2"
         >
-          <FilterFields cities={cities} current={current} />
+          <FilterFields cities={cities} current={current} twoColumn />
         </form>
       </details>
 
       {/* Desktop: always-visible sidebar, single column (narrow fixed-width
-          column set by the page layout), per request to move the filter off
-          the full-width bar and onto the right side. */}
+          column set by the page layout), sections grouped with small
+          uppercase labels so a 10-field list reads as a scannable list of
+          decisions, not a wall of inputs. */}
       <form
         key={`desktop-${JSON.stringify(current)}`}
         action="/biens"
@@ -321,7 +340,7 @@ export function FilterBar({
         onSubmit={handleSubmit}
         className="hidden grid-cols-1 gap-3 border border-border bg-white/40 p-5 lg:grid"
       >
-        <FilterFields cities={cities} current={current} />
+        <FilterFields cities={cities} current={current} twoColumn={false} />
       </form>
     </div>
   );

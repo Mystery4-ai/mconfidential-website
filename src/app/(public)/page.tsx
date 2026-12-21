@@ -161,7 +161,7 @@ export default async function HomePage() {
 
         <Container className="relative z-10">
           <div className="max-w-3xl">
-            <h1 className="font-serif text-4xl leading-[1.05] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl md:text-7xl">
+            <h1 className="font-serif text-3xl leading-[1.1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl md:text-5xl">
               {settings.heroHeadline || "Biens d’exception"}
             </h1>
             {settings.heroSubheadline && (
